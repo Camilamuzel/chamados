@@ -50,3 +50,42 @@ const chamados = [
   { "id": 49, "titulo": "Vazamento de memória na aba", "prioridade": "Crítica", "status": "Aberto", "usuario": "Cláudia Raia" },
   { "id": 50, "titulo": "Ajustar alinhamento do rodapé", "prioridade": "Baixa", "status": "Fechado", "usuario": "Dado Dolabella" }
 ];
+
+let filtroAtual = 'Todos';
+
+function mostrar(filtro = filtroAtual) {
+  filtroAtual = filtro;
+  const filtrados = filtro === 'Todos' ? chamados : chamados.filter(c => c.status === filtro);
+
+  document.getElementById('lista').innerHTML = filtrados.map(c => `
+    <div class="card ${c.prioridade}">
+      <div>
+        <strong>#${c.id} - ${c.titulo}</strong><br>
+        <small>👤 ${c.usuario} | ⚡ ${c.prioridade} | 📌 <b>${c.status}</b></small>
+      </div>
+      <button onclick="mudarStatus(${c.id})">Avançar</button>
+    </div>
+  `).join('');
+}
+
+function mudarStatus(id) {
+  const c = chamados.find(item => item.id === id);
+  const ordem = ['Aberto', 'Em progresso', 'Fechado'];
+  c.status = ordem[(ordem.indexOf(c.status) + 1) % 3];
+  mostrar();
+}
+
+document.getElementById('form').onsubmit = (e) => {
+  e.preventDefault();
+  chamados.unshift({
+    id: chamados.length + 1,
+    titulo: document.getElementById('titulo').value,
+    usuario: document.getElementById('usuario').value,
+    prioridade: document.getElementById('prioridade').value,
+    status: 'Aberto'
+  });
+  e.target.reset();
+  mostrar();
+};
+
+mostrar();
