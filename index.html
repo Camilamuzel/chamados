@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Chamados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>🎫 Central de Chamados</h2>
+
+  <form id="form">
+    <input id="titulo" placeholder="Problema..." required>
+    <input id="usuario" placeholder="Seu nome..." required>
+    <select id="prioridade">
+      <option>Baixa</option>
+      <option>Média</option>
+      <option>Alta</option>
+      <option>Crítica</option>
+    </select>
+    <button>Abrir Chamado</button>
+  </form>
+
+  <div class="filtros">
+    <button onclick="mostrar('Todos')">Todos</button>
+    <button onclick="mostrar('Aberto')">Abertos</button>
+    <button onclick="mostrar('Em progresso')">Em progresso</button>
+    <button onclick="mostrar('Fechado')">Fechados</button>
+  </div>
+
+  <div id="lista"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
